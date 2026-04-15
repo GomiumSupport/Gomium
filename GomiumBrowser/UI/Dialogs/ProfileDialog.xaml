@@ -1,0 +1,190 @@
+<Window x:Class="GomiumBrowser.UI.Dialogs.ProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="340"
+        WindowStartupLocation="Manual"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Deactivated="Window_Deactivated">
+
+    <Border Background="{DynamicResource ChromeToolbarBrush}" CornerRadius="12"
+            BorderBrush="{DynamicResource ChromeDividerBrush}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="4" BlurRadius="24"
+                              Color="#60000000" Opacity="0.22"/>
+        </Border.Effect>
+
+        <Grid>
+            <!-- ══ VIEW 1: Profiles list ══ -->
+            <StackPanel x:Name="ViewProfiles">
+                <!-- Header -->
+                <Border Background="{DynamicResource OmniboxBgBrush}" CornerRadius="12,12,0,0"
+                        BorderBrush="{DynamicResource ChromeDividerBrush}" BorderThickness="0,0,0,1"
+                        Padding="16,13">
+                    <DockPanel>
+                        <TextBlock Text="Profiles" FontFamily="Segoe UI"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ForegroundBrush}" VerticalAlignment="Center"/>
+                        <Button DockPanel.Dock="Right" Content="✕"
+                                Background="Transparent" BorderThickness="0"
+                                FontSize="12" Foreground="{DynamicResource SubtleFgBrush}"
+                                Cursor="Hand" Click="Close_Click"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Profile list -->
+                <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="ProfileListPanel" Margin="0,8,0,8"/>
+                </ScrollViewer>
+
+                <!-- Divider -->
+                <Rectangle Height="1" Fill="{DynamicResource ChromeDividerBrush}" Margin="0,0,0,0"/>
+
+                <!-- Add profile + Guest buttons -->
+                <StackPanel Margin="12,10,12,12" Orientation="Horizontal">
+                    <Button x:Name="AddProfileBtn" Content="+ Add profile"
+                            Click="AddProfile_Click"
+                            Background="Transparent" BorderThickness="0"
+                            FontFamily="Segoe UI" FontSize="12"
+                            Foreground="#FF1A73E8" Cursor="Hand"
+                            Padding="8,6" HorizontalAlignment="Left"/>
+                    <Button x:Name="GuestBtn" Content="Browse as Guest"
+                            Click="GuestMode_Click"
+                            Background="Transparent" BorderThickness="0"
+                            FontFamily="Segoe UI" FontSize="12"
+                            Foreground="{DynamicResource SubtleFgBrush}" Cursor="Hand"
+                            Padding="8,6" Margin="4,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- ══ VIEW 2: Add / Edit profile form ══ -->
+            <StackPanel x:Name="ViewEditProfile" Visibility="Collapsed">
+                <!-- Header -->
+                <Border Background="{DynamicResource OmniboxBgBrush}" CornerRadius="12,12,0,0"
+                        BorderBrush="{DynamicResource ChromeDividerBrush}" BorderThickness="0,0,0,1"
+                        Padding="16,13">
+                    <DockPanel>
+                        <Button Content="←" Click="BackToList_Click"
+                                Background="Transparent" BorderThickness="0"
+                                FontSize="14" Foreground="{DynamicResource SubtleFgBrush}"
+                                Cursor="Hand" Margin="0,0,8,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock x:Name="EditFormTitle" Text="Add profile"
+                                   FontFamily="Segoe UI" FontSize="13"
+                                   FontWeight="SemiBold" Foreground="{DynamicResource ForegroundBrush}"
+                                   VerticalAlignment="Center"/>
+                        <Button DockPanel.Dock="Right" Content="✕"
+                                Background="Transparent" BorderThickness="0"
+                                FontSize="12" Foreground="{DynamicResource SubtleFgBrush}"
+                                Cursor="Hand" Click="Close_Click"/>
+                    </DockPanel>
+                </Border>
+
+                <StackPanel Margin="24,20,24,20">
+                    <!-- Avatar preview -->
+                    <Border x:Name="EditAvatarBorder" Width="64" Height="64"
+                            CornerRadius="32" Background="#FF1A73E8"
+                            HorizontalAlignment="Center" Margin="0,0,0,16">
+                        <TextBlock x:Name="EditAvatarText" Text="?"
+                                   FontSize="26" FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Colour picker row -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,0,0,20">
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FF1A73E8" Margin="4,0" Cursor="Hand"
+                                Tag="#FF1A73E8" MouseLeftButtonUp="ColorPick_Click">
+                            <Border.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="4" Opacity="0.3"/></Border.Effect>
+                        </Border>
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FFE53935" Margin="4,0" Cursor="Hand"
+                                Tag="#FFE53935" MouseLeftButtonUp="ColorPick_Click"/>
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FF43A047" Margin="4,0" Cursor="Hand"
+                                Tag="#FF43A047" MouseLeftButtonUp="ColorPick_Click"/>
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FFFB8C00" Margin="4,0" Cursor="Hand"
+                                Tag="#FFFB8C00" MouseLeftButtonUp="ColorPick_Click"/>
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FF8E24AA" Margin="4,0" Cursor="Hand"
+                                Tag="#FF8E24AA" MouseLeftButtonUp="ColorPick_Click"/>
+                        <Border Width="28" Height="28" CornerRadius="14"
+                                Background="#FF00ACC1" Margin="4,0" Cursor="Hand"
+                                Tag="#FF00ACC1" MouseLeftButtonUp="ColorPick_Click"/>
+                    </StackPanel>
+
+                    <!-- Name -->
+                    <TextBlock Text="Name" FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{DynamicResource SubtleFgBrush}" Margin="0,0,0,4"/>
+                    <Border CornerRadius="6" BorderBrush="#FFCDD2D8"
+                            BorderThickness="1" Background="{DynamicResource ChromeToolbarBrush}" Margin="0,0,0,12">
+                        <TextBox x:Name="EditNameInput" BorderThickness="0"
+                                 Background="Transparent" FontFamily="Segoe UI"
+                                 FontSize="13" Padding="10,8"
+                                 TextChanged="EditName_Changed"/>
+                    </Border>
+
+                    <!-- Email -->
+                    <TextBlock FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{DynamicResource SubtleFgBrush}" Margin="0,0,0,4">
+                        <Run Text="Email"/>
+                        <Run Text=" *" Foreground="#FFE53935"/>
+                    </TextBlock>
+                    <Border CornerRadius="6" BorderBrush="#FFCDD2D8"
+                            BorderThickness="1" Background="{DynamicResource ChromeToolbarBrush}" Margin="0,0,0,4">
+                        <TextBox x:Name="EditEmailInput" BorderThickness="0"
+                                 Background="Transparent" FontFamily="Segoe UI"
+                                 FontSize="13" Padding="10,8"
+                                 TextChanged="EditEmail_Changed"/>
+                    </Border>
+                    <TextBlock x:Name="EmailErrorLabel"
+                               Text="Please enter a valid email (e.g. name@example.com)"
+                               FontFamily="Segoe UI" FontSize="11"
+                               Foreground="#FFE53935" Margin="2,0,0,12"
+                               Visibility="Collapsed"/>
+
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="DeleteProfileBtn" Content="Delete profile"
+                                Click="DeleteProfile_Click"
+                                Background="Transparent" BorderThickness="0"
+                                FontFamily="Segoe UI" FontSize="13"
+                                Foreground="#FFE53935" Cursor="Hand"
+                                Padding="16,9" Margin="0,0,8,0"
+                                Visibility="Collapsed"/>
+                        <Button Content="Cancel" Click="BackToList_Click"
+                                Background="Transparent" BorderThickness="0"
+                                FontFamily="Segoe UI" FontSize="13"
+                                Foreground="#FF1A73E8" Cursor="Hand"
+                                Padding="16,9" Margin="0,0,8,0"/>
+                        <Button x:Name="SaveProfileBtn" Content="Save"
+                                Click="SaveProfile_Click"
+                                FontFamily="Segoe UI" FontSize="13"
+                                FontWeight="SemiBold" Cursor="Hand" Padding="24,9">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="saveBg" Background="#FF1A73E8"
+                                            CornerRadius="18" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="saveBg" Property="Background" Value="#FF1557B0"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Button.Foreground><SolidColorBrush Color="White"/></Button.Foreground>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

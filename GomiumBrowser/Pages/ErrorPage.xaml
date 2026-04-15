@@ -1,0 +1,74 @@
+<Page x:Class="GomiumBrowser.Pages.ErrorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Error" Background="{DynamicResource ChromeToolbarBrush}">
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="500">
+
+            <!-- Chrome dinosaur-style "sad face" via MDL2 -->
+            <TextBlock Text="&#xE814;"
+                       FontFamily="Segoe MDL2 Assets"
+                       FontSize="80"
+                       Foreground="#FFBDC1C6"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,24"/>
+
+            <TextBlock Text="This site can't be reached"
+                       FontSize="24"
+                       FontFamily="Segoe UI Light"
+                       Foreground="{DynamicResource ForegroundBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock x:Name="ErrorMessageBlock"
+                       FontSize="13"
+                       Foreground="{DynamicResource SubtleFgBrush}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,32"/>
+
+            <!-- Suggestions like Chrome -->
+            <Border Background="{DynamicResource OmniboxBgBrush}"
+                    CornerRadius="8"
+                    Padding="20,16"
+                    Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="Try:"
+                               FontSize="13" FontWeight="SemiBold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="• Checking the connection"
+                               FontSize="13"
+                               Foreground="{DynamicResource SubtleFgBrush}"
+                               Margin="0,2"/>
+                    <TextBlock Text="• Checking the proxy and the firewall"
+                               FontSize="13"
+                               Foreground="{DynamicResource SubtleFgBrush}"
+                               Margin="0,2"/>
+                    <TextBlock Text="• Running Gomium network diagnostics"
+                               FontSize="13"
+                               Foreground="{DynamicResource AccentColorBrush}"
+                               Margin="0,2"
+                               Cursor="Hand"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Reload"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Padding="24,10"
+                        Click="Retry_Click"/>
+            </StackPanel>
+
+            <!-- Error code like Chrome (ERR_NAME_NOT_RESOLVED etc.) -->
+            <TextBlock x:Name="ErrorCodeBlock"
+                       FontSize="11"
+                       Foreground="{DynamicResource SubtleFgBrush}"
+                       HorizontalAlignment="Right"
+                       Margin="0,16,0,0"/>
+        </StackPanel>
+    </Grid>
+</Page>

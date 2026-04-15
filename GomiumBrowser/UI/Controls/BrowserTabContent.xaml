@@ -1,0 +1,64 @@
+<UserControl x:Class="GomiumBrowser.UI.Controls.BrowserTabContent"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wpf="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
+    <Grid>
+        <!-- WebView2 -->
+        <wpf:WebView2 x:Name="WebView" CreationProperties="{x:Null}"/>
+
+        <!-- Internal page overlay with fade transition -->
+        <Frame x:Name="InternalFrame"
+               NavigationUIVisibility="Hidden"
+               Visibility="Collapsed">
+            <Frame.Style>
+                <Style TargetType="Frame">
+                    <Setter Property="Opacity" Value="1"/>
+                </Style>
+            </Frame.Style>
+        </Frame>
+
+        <!-- Animated loading bar at top -->
+        <Grid x:Name="LoadBarContainer" VerticalAlignment="Top" Height="3"
+              Visibility="Collapsed">
+            <!-- Track -->
+            <Rectangle Fill="Transparent"/>
+            <!-- Animated fill -->
+            <Rectangle x:Name="LoadBarFill"
+                       Fill="{DynamicResource AccentColorBrush}"
+                       HorizontalAlignment="Left"
+                       Width="0">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform/>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <!-- Shimmer overlay -->
+            <Rectangle x:Name="LoadBarShimmer"
+                       HorizontalAlignment="Left" Width="60" Opacity="0.4">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="Transparent" Offset="0"/>
+                        <GradientStop Color="White" Offset="0.5"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.RenderTransform>
+                    <TranslateTransform x:Name="ShimmerTransform" X="-60"/>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Grid>
+
+        <!-- Page-not-found / error overlay -->
+        <Grid x:Name="ErrorOverlay" Visibility="Collapsed" Background="{DynamicResource ChromeToolbarBrush}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="64"
+                           Foreground="#FFBDC1C6" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                <TextBlock x:Name="ErrorTitle" Text="Can't reach this page"
+                           FontFamily="Segoe UI" FontSize="22" FontWeight="SemiBold"
+                           Foreground="{DynamicResource ForegroundBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <TextBlock x:Name="ErrorDetail" Text=""
+                           FontFamily="Segoe UI" FontSize="13" Foreground="{DynamicResource SubtleFgBrush}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

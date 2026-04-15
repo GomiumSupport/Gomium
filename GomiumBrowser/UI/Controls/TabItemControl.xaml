@@ -1,0 +1,149 @@
+<UserControl x:Class="GomiumBrowser.UI.Controls.TabItemControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="36"
+             MinWidth="72" MaxWidth="240"
+             Cursor="Hand"
+             VerticalAlignment="Bottom"
+             ClipToBounds="False">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid ClipToBounds="False">
+
+        <!-- Chrome trapezoid tab shape drawn with Path -->
+        <!-- Active = white, Inactive = transparent/#DEE1E6 area -->
+        <Path x:Name="TabShape"
+              Fill="Transparent"
+              Stroke="Transparent"
+              StrokeThickness="0"
+              ClipToBounds="False"
+              SnapsToDevicePixels="True"
+              Stretch="Fill"
+              Margin="0,0,0,0">
+            <!--
+                Chrome tab path (normalized 0,0 top-left, width=W, height=H):
+                Start bottom-left, curve up to top-left corner,
+                flat top, curve down to bottom-right.
+                Actual pixel path set in code-behind via SizeChanged.
+            -->
+            <Path.Data>
+                <PathGeometry x:Name="TabGeometry"/>
+            </Path.Data>
+            <Path.Effect>
+                <DropShadowEffect x:Name="TabShadow"
+                                  ShadowDepth="0" BlurRadius="0"
+                                  Color="Black" Opacity="0" Direction="270"/>
+            </Path.Effect>
+        </Path>
+
+        <!-- Content layer -->
+        <Grid x:Name="ContentGrid" Margin="18,0,20,2" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="22"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Favicon -->
+            <Image Grid.Column="0" Width="16" Height="16"
+                   Source="{Binding Favicon}" Stretch="Uniform"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Favicon}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+
+            <!-- Globe fallback -->
+            <TextBlock Grid.Column="0" Text="&#xE774;"
+                       FontFamily="Segoe MDL2 Assets" FontSize="13"
+                       Foreground="{DynamicResource SubtleFgBrush}"
+                       VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Favicon}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- Loading spinner -->
+            <ProgressBar Grid.Column="0" Width="13" Height="13"
+                         IsIndeterminate="True"
+                         VerticalAlignment="Center" HorizontalAlignment="Center"
+                         Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"/>
+
+            <!-- Title -->
+            <TextBlock Grid.Column="1" Text="{Binding Title}"
+                       VerticalAlignment="Center" Margin="8,0,2,0"
+                       FontFamily="Segoe UI" FontSize="12"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Title}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="#FF5F6368"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter Property="Foreground" Value="#FF202124"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- Close × -->
+            <Button Grid.Column="2" x:Name="CloseButton"
+                    Width="20" Height="20" Opacity="0"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Click="CloseButton_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="closeBg" Background="Transparent"
+                                CornerRadius="10" Width="20" Height="20">
+                            <TextBlock Text="&#xE711;"
+                                       FontFamily="Segoe MDL2 Assets" FontSize="9"
+                                       Foreground="{DynamicResource SubtleFgBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="closeBg" Property="Background" Value="{DynamicResource AccentTintBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="closeBg" Property="Background" Value="#50000000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+
+        <!-- Bottom white connector (active tab merges into toolbar) -->
+        <Rectangle x:Name="ActiveConnector"
+                   Height="2" Fill="White"
+                   VerticalAlignment="Bottom"
+                   Margin="1,0,1,0"
+                   Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

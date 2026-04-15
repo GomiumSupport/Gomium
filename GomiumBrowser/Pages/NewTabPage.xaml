@@ -1,0 +1,232 @@
+<Page x:Class="GomiumBrowser.Pages.NewTabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="New Tab"
+      Background="{DynamicResource NewTabBgBrush}"
+      FocusManager.FocusedElement="{Binding ElementName=SearchBox}"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Background image layer -->
+        <Image x:Name="BgImageElement" Stretch="UniformToFill"
+               Opacity="0.35" Visibility="Collapsed"
+               Grid.RowSpan="3"/>
+        <!-- Gradient background layer -->
+        <Rectangle x:Name="BgGradientElement" Visibility="Collapsed"
+                   Grid.RowSpan="3"/>
+
+        <!-- CENTER: Logo + Search -->
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" Width="620"
+                    VerticalAlignment="Center" Margin="0,-160,0,0">
+
+            <TextBlock HorizontalAlignment="Center" Margin="0,0,0,28">
+                <Run Text="G" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FF4285F4"/>
+                <Run Text="o" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FFEA4335"/>
+                <Run Text="m" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FFFBBC05"/>
+                <Run Text="i" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FF4285F4"/>
+                <Run Text="u" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FF34A853"/>
+                <Run Text="m" FontSize="68" FontFamily="Segoe UI Light" Foreground="#FFEA4335"/>
+            </TextBlock>
+
+            <Border CornerRadius="24" Background="{DynamicResource OmniboxBgBrush}"
+                    MouseLeftButtonDown="SearchBorder_Click">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="1" BlurRadius="8" Color="#20000000" Opacity="0.5"/>
+                </Border.Effect>
+                <Grid Height="52">
+                    <!-- Search icon -->
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                               Foreground="{DynamicResource SubtleFgBrush}" VerticalAlignment="Center"
+                               HorizontalAlignment="Left" Margin="18,0,0,0" IsHitTestVisible="False"/>
+                    <!-- Input -->
+                    <TextBox x:Name="SearchBox" BorderThickness="0" Background="Transparent"
+                             FontFamily="Segoe UI" FontSize="16" Foreground="{DynamicResource ForegroundBrush}"
+                             VerticalContentAlignment="Center" Padding="48,0,48,0"
+                             KeyDown="SearchBox_KeyDown" PreviewKeyDown="SearchBox_PreviewKeyDown"
+                             TextChanged="SearchBox_TextChanged" LostFocus="SearchBox_LostFocus"
+                             Loaded="SearchBox_Loaded"/>
+                    <!-- Placeholder -->
+                    <TextBlock x:Name="SearchPlaceholder"
+                               Text="Search on Gomium or type a URL"
+                               FontFamily="Segoe UI" FontSize="16" Foreground="#FFA0A4A8"
+                               VerticalAlignment="Center" Margin="48,0,48,0"
+                               IsHitTestVisible="False"/>
+                    <!-- Clear X button -->
+                    <Button x:Name="ClearSearchBtn" Visibility="Collapsed"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Margin="0,0,14,0" Width="28" Height="28"
+                            Click="ClearSearch_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bg" Background="Transparent" CornerRadius="14">
+                                    <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets"
+                                               FontSize="12" Foreground="{DynamicResource SubtleFgBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="MouseOver">
+                                                <Storyboard>
+                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="bg" Storyboard.TargetProperty="Background">
+                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="#FFE8EAED"/>
+                                                    </ObjectAnimationUsingKeyFrames>
+                                                </Storyboard>
+                                            </VisualState>
+                                            <VisualState x:Name="Normal"/>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- BOTTOM: Shortcuts -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel HorizontalAlignment="Center" Width="620" Margin="0,28,0,32">
+
+                <TextBlock Text="AI ASSISTANTS" FontFamily="Segoe UI" FontSize="12"
+                           FontWeight="SemiBold" Foreground="{DynamicResource SubtleFgBrush}"
+                           Margin="0,0,0,12" HorizontalAlignment="Left"/>
+                <WrapPanel HorizontalAlignment="Left" Margin="0,0,0,24">
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://chatgpt.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="ChatGPT" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://claude.ai" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Claude" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://gemini.google.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Gemini" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://copilot.microsoft.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=copilot.microsoft.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Copilot" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://perplexity.ai" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=perplexity.ai&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Perplexity" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,0,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://x.ai" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=x.ai&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Grok" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+
+                <TextBlock Text="WEBSITES" FontFamily="Segoe UI" FontSize="12"
+                           FontWeight="SemiBold" Foreground="{DynamicResource SubtleFgBrush}"
+                           Margin="0,0,0,12" HorizontalAlignment="Left"/>
+                <WrapPanel HorizontalAlignment="Left" Margin="0,0,0,24">
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://www.youtube.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=youtube.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="YouTube" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://github.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="GitHub" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://www.reddit.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=reddit.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Reddit" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://www.wikipedia.org" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=wikipedia.org&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Wikipedia" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,12,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://x.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=x.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="X" FontSize="11" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Margin="0,0,0,12" Width="90" Height="96" Click="QuickAccess_Click" MouseRightButtonUp="Tile_RightClick"
+                            Tag="https://stackoverflow.com" Style="{StaticResource NtpTileStyle}">
+                        <StackPanel>
+                            <Border Width="52" Height="52" CornerRadius="14" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <Image Source="https://www.google.com/s2/favicons?domain=stackoverflow.com&amp;sz=64" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Stack Overflow" FontSize="10" TextAlignment="Center"
+                                       Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</Page>

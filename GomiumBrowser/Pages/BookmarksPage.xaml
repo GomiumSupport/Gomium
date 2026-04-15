@@ -1,0 +1,53 @@
+<Page x:Class="GomiumBrowser.Pages.BookmarksPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Bookmarks" Background="{DynamicResource ChromeToolbarBrush}">
+
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="⭐" FontSize="24" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Text="Bookmarks" FontSize="24" FontFamily="Segoe UI Light"
+                       Foreground="{DynamicResource ForegroundBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" x:Name="BookmarkList"
+                 ItemContainerStyle="{StaticResource HistoryListItemStyle}"
+                 BorderThickness="0" Background="Transparent"
+                 MouseDoubleClick="BookmarkList_DoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Url}" FontSize="11"
+                                       Foreground="{DynamicResource AccentColorBrush}"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding FolderName}" FontSize="11"
+                                   Foreground="{DynamicResource SubtleFgBrush}"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <Button Content="✎" FontSize="12"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Tag="{Binding Id}" Click="EditBookmark_Click"/>
+                            <Button Content="✕" FontSize="10"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Tag="{Binding Id}" Click="DeleteBookmark_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>

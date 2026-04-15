@@ -1,0 +1,13 @@
+{
+  "_comment": "Add these settings to your VS Code settings.json to open Live Server in Gomium Browser",
+  "_howto": "Press Ctrl+Shift+P -> 'Open User Settings (JSON)' -> paste the settings below",
+  
+  "liveServer.settings.CustomBrowser": "GomiumBrowser",
+  "liveServer.settings.NoBrowser": false,
+  
+  "_customBrowserPath_comment": "If above doesn't work, set the full path to GomiumBrowser.exe",
+  "liveServer.settings.CustomBrowserArgs": [],
+  
+  "_browserPreview_comment": "For browser-preview extension",
+  "browser-preview.browserSettings.chromiumPath": "C:\\Program Files\\GomiumBrowser\\GomiumBrowser.exe"
+}

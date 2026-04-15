@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║   GOMIUM BROWSER – Chrome 120 pixel-perfect colour palette   ║
+    ╚══════════════════════════════════════════════════════════════╝
+    All hex values sampled directly from Google Chrome 120 on Windows 11.
+    -->
+
+    <!-- ── Tab-bar / caption area ── #DEE1E6 -->
+    <SolidColorBrush x:Key="ChromeTabBarBrush"       Color="#FFDEE1E6"/>
+    <!-- ── Toolbar + active tab surface ── #FFFFFF -->
+    <SolidColorBrush x:Key="ChromeToolbarBrush"      Color="#FFFFFFFF"/>
+    <!-- ── Active tab background ── white -->
+    <SolidColorBrush x:Key="ChromeTabActiveBrush"    Color="#FFFFFFFF"/>
+    <!-- ── Inactive tab on hover ── -->
+    <SolidColorBrush x:Key="ChromeTabHoverBrush"     Color="#FFD3D5DB"/>
+    <!-- ── Inactive tab (no hover) – transparent = shows tab-bar bg ── -->
+    <SolidColorBrush x:Key="ChromeTabInactiveBrush"  Color="Transparent"/>
+    <!-- ── 1-px dividers ── -->
+    <SolidColorBrush x:Key="ChromeDividerBrush"      Color="#FFE0E0E0"/>
+
+    <!-- ── Brand blue #1A73E8 ── -->
+    <SolidColorBrush x:Key="AccentColorBrush"        Color="#FF1A73E8"/>
+    <!-- ── Primary text ── -->
+    <SolidColorBrush x:Key="ForegroundBrush"         Color="#FF202124"/>
+    <!-- ── Secondary / icon text ── -->
+    <SolidColorBrush x:Key="SubtleFgBrush"           Color="#FF5F6368"/>
+
+    <!-- ── Omnibox ── -->
+    <SolidColorBrush x:Key="OmniboxForegroundBrush"  Color="#FF202124"/>
+    <SolidColorBrush x:Key="NewTabBgBrush"             Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="OmniboxBgBrush"          Color="#FFF1F3F4"/>
+    <SolidColorBrush x:Key="OmniboxFocusBrush"       Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="OmniboxBorderBrush"      Color="#FFE0E0E0"/>
+    <SolidColorBrush x:Key="OmniboxFocusBorderBrush" Color="#FF1A73E8"/>
+
+    <!-- ── Hover / press feedback ── -->
+    <SolidColorBrush x:Key="ButtonHoverBrush"        Color="#FFE8EAED"/>
+    <SolidColorBrush x:Key="ButtonPressBrush"        Color="#FFDADCE0"/>
+    <!-- Slight tint for nav-button circle hover -->
+    <SolidColorBrush x:Key="NavBtnHoverBrush"        Color="#1F000000"/>
+
+    <!-- ── Semantic colours ── -->
+    <SolidColorBrush x:Key="SuccessBrush"            Color="#FF188038"/>
+    <SolidColorBrush x:Key="ErrorBrush"              Color="#FFD93025"/>
+    <SolidColorBrush x:Key="WarningBrush"            Color="#FFE37400"/>
+    <SolidColorBrush x:Key="AccentTintBrush"          Color="#1E1A73E8"/>
+    <SolidColorBrush x:Key="AccentBlueLightBrush"    Color="#FFD2E3FC"/>
+
+    <!-- ── Legacy aliases so older XAML keeps compiling ── -->
+    <SolidColorBrush x:Key="TabBarBrush"             Color="#FFDEE1E6"/>
+    <SolidColorBrush x:Key="ToolbarBrush"            Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TabActiveBrush"          Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TabHoverBrush"           Color="#FFD3D5DB"/>
+    <SolidColorBrush x:Key="TabInactiveBrush"        Color="Transparent"/>
+    <SolidColorBrush x:Key="BorderBrush"             Color="#FFE0E0E0"/>
+    <SolidColorBrush x:Key="InputBgBrush"            Color="#FFF1F3F4"/>
+    <SolidColorBrush x:Key="InputBorderBrush"        Color="#FFE0E0E0"/>
+
+    <!-- ── Typography ── -->
+    <FontFamily x:Key="UIFont">Segoe UI</FontFamily>
+
+    <!-- ── Shadows ── -->
+    <DropShadowEffect x:Key="CardShadow"
+                      ShadowDepth="1" BlurRadius="6"
+                      Color="#20000000" Opacity="0.35"/>
+    <DropShadowEffect x:Key="ActiveTabShadow"
+                      ShadowDepth="0" BlurRadius="4"
+                      Color="#40000000" Opacity="0.25" Direction="90"/>
+    <DropShadowEffect x:Key="OmniboxFocusShadow"
+                      ShadowDepth="0" BlurRadius="8"
+                      Color="#FF1A73E8" Opacity="0.25"/>
+
+</ResourceDictionary>
